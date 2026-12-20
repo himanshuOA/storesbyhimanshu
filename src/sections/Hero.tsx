@@ -1,19 +1,14 @@
 import FadeIn from '../components/FadeIn'
 import Magnet from '../components/Magnet'
 import { ContactButton } from '../components/Buttons'
-import { nav, site } from '../data'
+import Nav from '../components/Nav'
+import { site } from '../data'
 
 export default function Hero() {
   return (
     <section className="relative flex h-screen flex-col" style={{ overflowX: 'clip' }}>
       <FadeIn y={-20}>
-        <nav className="flex justify-between px-6 pt-6 md:px-10 md:pt-8">
-          {nav.map(([label, href]) => (
-            <a key={label} href={href} className="text-sm font-medium uppercase tracking-wider text-[#D7E2EA] transition-opacity duration-200 hover:opacity-70 md:text-lg lg:text-[1.4rem]">
-              {label}
-            </a>
-          ))}
-        </nav>
+        <Nav />
       </FadeIn>
 
       <FadeIn delay={0.15} y={40}>

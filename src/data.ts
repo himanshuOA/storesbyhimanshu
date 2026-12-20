@@ -7,7 +7,7 @@ export const site = {
 }
 export const contactHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.message)}`
 
-export const nav = [['About', '#about'], ['Services', '#services'], ['Projects', '#projects'], ['Contact', contactHref]]
+export const nav = [['About', '/#about'], ['Services', '/#services'], ['Projects', '/#projects'], ['Blog', '/blog'], ['Contact', contactHref]]
 
 // Marquee tiles: your own screenshots from /public/img. Add more names here as you get them.
 const tiles = ['vebe-1', 'cameo-1', 'ranu-1', 'blog-slow', 'vebe-2', 'cameo-2', 'promo', 'ranu-2', 'blog-otp', 'vebe-3', 'cameo-3', 'blog-guard'].map((n) => `/img/${n}.webp`)

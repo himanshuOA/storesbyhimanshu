@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
-type Props = { children: ReactNode; padding?: number; strength?: number; activeTransition?: string; inactiveTransition?: string; className?: string }
+type Props = { children: ReactNode; padding?: number; strength?: number; maxY?: number; activeTransition?: string; inactiveTransition?: string; className?: string }
 
 // Follows the mouse a little when the cursor is near the element.
-export default function Magnet({ children, padding = 100, strength = 2, activeTransition = 'transform 0.3s ease-out', inactiveTransition = 'transform 0.5s ease-in-out', className }: Props) {
+export default function Magnet({ children, padding = 100, strength = 2, maxY = Infinity, activeTransition = 'transform 0.3s ease-out', inactiveTransition = 'transform 0.5s ease-in-out', className }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const [pos, setPos] = useState({ x: 0, y: 0 })
   const [active, setActive] = useState(false)
@@ -15,11 +15,11 @@ export default function Magnet({ children, padding = 100, strength = 2, activeTr
       const cx = r.left + r.width / 2, cy = r.top + r.height / 2
       const near = Math.abs(cx - e.clientX) < r.width / 2 + padding && Math.abs(cy - e.clientY) < r.height / 2 + padding
       setActive(near)
-      setPos(near ? { x: (e.clientX - cx) / strength, y: (e.clientY - cy) / strength } : { x: 0, y: 0 })
+      setPos(near ? { x: (e.clientX - cx) / strength, y: Math.max(-maxY, Math.min(maxY, (e.clientY - cy) / strength)) } : { x: 0, y: 0 })
     }
     window.addEventListener('mousemove', move)
     return () => window.removeEventListener('mousemove', move)
-  }, [padding, strength])
+  }, [padding, strength, maxY])
 
   return (
     <div ref={ref} className={className}>

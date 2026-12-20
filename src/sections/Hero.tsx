@@ -7,7 +7,7 @@ import { site } from '../data'
 export default function Hero() {
   return (
     <section className="relative flex h-screen flex-col" style={{ overflowX: 'clip' }}>
-      <FadeIn y={-20}>
+      <FadeIn y={-20} className="relative z-20">
         <Nav />
       </FadeIn>
 
@@ -28,9 +28,10 @@ export default function Hero() {
         <FadeIn delay={0.5} y={20}><ContactButton /></FadeIn>
       </div>
 
-      <div className="absolute left-1/2 top-1/2 z-10 w-[280px] -translate-x-1/2 -translate-y-1/2 sm:top-auto sm:w-[360px] sm:translate-y-0 sm:bottom-0 md:w-[440px] lg:w-[520px]">
+      {/* pointer-events-none: the portrait must never block the menu or button. max-w keeps it below the menu on short screens. */}
+      <div className="pointer-events-none absolute left-1/2 top-1/2 z-10 w-[280px] sm:max-w-[68vh] -translate-x-1/2 -translate-y-1/2 sm:top-auto sm:w-[360px] sm:translate-y-0 sm:bottom-0 md:w-[440px] lg:w-[520px]">
         <FadeIn delay={0.6} y={30}>
-          <Magnet padding={150} strength={3} activeTransition="transform 0.3s ease-out" inactiveTransition="transform 0.6s ease-in-out">
+          <Magnet padding={150} strength={3} maxY={24} activeTransition="transform 0.3s ease-out" inactiveTransition="transform 0.6s ease-in-out">
             <img src={site.portrait} alt="Himanshu, StoresByHimanshu" className="w-full" style={{ maskImage: 'linear-gradient(to bottom, black 82%, transparent)', WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent)' }} />
           </Magnet>
         </FadeIn>

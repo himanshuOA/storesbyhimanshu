@@ -1,3 +1,5 @@
+import { useRef, type CSSProperties } from 'react'
+import { useInView } from 'framer-motion'
 import { Box, Code2, Layers, Palette } from 'lucide-react'
 import FadeIn from '../components/FadeIn'
 import AnimatedText from '../components/AnimatedText'
@@ -12,11 +14,19 @@ const Deco = ({ Icon, pos, size, x, delay }: { Icon: typeof Box; pos: string; si
   </FadeIn>
 )
 
-export const Heading = ({ children, className = '', dark = false }: { children: string; className?: string; dark?: boolean }) => (
-  <h2 className={`${dark ? 'text-[#0C0C0C]' : 'hero-heading'} text-center font-black uppercase leading-none tracking-tight ${className}`} style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}>
-    {children}
-  </h2>
-)
+export function Heading({ children, className = '', dark = false }: { children: string; className?: string; dark?: boolean }) {
+  const ref = useRef<HTMLHeadingElement>(null)
+  const seen = useInView(ref, { once: true, amount: 0.5 })
+  return (
+    <h2 ref={ref} aria-label={children} className={`${seen ? 'flip-in' : ''} text-center font-black uppercase leading-none tracking-tight ${className}`} style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}>
+      {Array.from(children).map((c, i) => (
+        <span key={i} aria-hidden="true" className="flip-letter" style={{ '--i': i } as CSSProperties}>
+          <span className={`inline-block px-[0.05em] -mx-[0.05em] ${dark ? 'text-[#0C0C0C]' : 'hero-heading'}`}>{c === ' ' ? '\u00A0' : c}</span>
+        </span>
+      ))}
+    </h2>
+  )
+}
 
 export default function About() {
   return (
@@ -28,7 +38,7 @@ export default function About() {
 
       <div className="flex flex-col items-center gap-16 sm:gap-20 md:gap-24">
         <div className="flex flex-col items-center gap-10 sm:gap-14 md:gap-16">
-          <FadeIn y={40}><Heading>About me</Heading></FadeIn>
+          <Heading>About me</Heading>
           <AnimatedText
             className="max-w-[560px] text-center font-medium leading-relaxed text-[#D7E2EA]"
             style={{ fontSize: 'clamp(1rem, 2vw, 1.35rem)' }}
